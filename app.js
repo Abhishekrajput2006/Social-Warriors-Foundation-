@@ -36,3 +36,7 @@ const set=o=>{n.classList.toggle('open',o);b.classList.toggle('open',o);b.setAtt
 b.onclick=()=>set(!n.classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('header'))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+;(()=>{const list=[...document.querySelectorAll('.items>a')];
+const start=document.querySelector('.items .on');
+list.forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.items>*').forEach(x=>x.classList.toggle('on',x===a))}));
+addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.items>*').forEach(x=>x.classList.toggle('on',x===start))})})();
